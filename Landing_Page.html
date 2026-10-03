@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponnora Retreat | Authentic Tamil Nadu Cuisine - CodSoft Task 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c92a2a;
+            --primary-dark: #a61e1e;
+            --primary-light: #ff6b6b;
+            --secondary: #e8590c;
+            --accent-gold: #f59f00;
+            --bg-creme: #fdfbf7;
+            --card-bg: #ffffff;
+            --text-dark: #2b2b2b;
+            --text-muted: #6c757d;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.12);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--bg-creme);
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(201, 42, 42, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffe066;
+        }
+
+        .nav-reserve-btn {
+            background: #ffffff;
+            color: var(--primary) !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: var(--transition) !important;
+        }
+
+        .nav-reserve-btn::after {
+            display: none !important;
+        }
+
+        .nav-reserve-btn:hover {
+            background: #ffe066 !important;
+            color: #2b2b2b !important;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.6rem;
+            color: #fff;
+            transition: transform 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(20, 10, 10, 0.75), rgba(40, 15, 15, 0.85)), url('assets/images/restaurant-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 120px 5% 60px 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1240px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 159, 0, 0.2);
+            border: 1px solid rgba(245, 159, 0, 0.4);
+            color: #ffe066;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2.2rem;
+            color: #e9ecef;
+            line-height: 1.7;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.95rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(201, 42, 42, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(201, 42, 42, 0.55);
+            filter: brightness(1.1);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.95rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            max-width: 480px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        .hero-image-wrap:hover img {
+            transform: scale(1.02);
+        }
+
+        .hero-float-card {
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: #2b2b2b;
+            padding: 1rem 1.4rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .float-icon {
+            width: 44px;
+            height: 44px;
+            background: #ffe8cc;
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 5rem 5%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.75rem;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.12);
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 6rem 5%;
+            background-color: #f7f2ea;
+            text-align: center;
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-top: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        /* Menu Category Filter */
+        .menu-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--text-dark);
+            padding: 0.65rem 1.6rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 42, 42, 0.25);
+        }
+
+        .dish-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.2rem;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .dish-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dish-img-container {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.08);
+        }
+
+        .diet-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .diet-badge.veg {
+            background: #e6fcf5;
+            color: #0ca678;
+            border: 1px solid #0ca678;
+        }
+
+        .diet-badge.non-veg {
+            background: #fff5f5;
+            color: #e03131;
+            border: 1px solid #e03131;
+        }
+
+        .dish-info {
+            padding: 1.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+        }
+
+        .dish-info h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .dish-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .spice-level {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .order-btn {
+            background: #fff0f0;
+            color: var(--primary);
+            border: 1px solid rgba(201, 42, 42, 0.2);
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .order-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 220px;
+        }
+
+        .testimonial {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+            padding: 1rem;
+        }
+
+        .testimonial.active {
+            display: block;
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background: #dee2e6;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Reservation Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 540px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f1f3f5;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #495057;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #e9ecef;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(201, 42, 42, 0.15);
+        }
+
+        .reservation-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.95rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .reservation-submit:hover {
+            box-shadow: 0 6px 20px rgba(201, 42, 42, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #2b1313, #1a0808);
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .newsletter p {
+            color: #ced4da;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.05rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 520px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-input::placeholder {
+            color: #adb5bd;
+        }
+
+        .newsletter-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: #140707;
+            color: #adb5bd;
+            padding: 4.5rem 5% 2rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto 2rem auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-float-card {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -15px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(201, 42, 42, 0.98);
+                flex-direction: column;
+                padding: 3rem 1.5rem;
+                gap: 2rem;
+                transition: left 0.35s ease;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i> Ponnora Retreat
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#features">Tradition</a></li>
+                <li><a href="#about">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="index.html">← Hub</a></li>
+                <li><a href="Portfolio.html">Portfolio</a></li>
+                <li><a href="#reservation" class="nav-reserve-btn" id="navBookBtn">Book a Table</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fas fa-crown"></i> Authentic Tamil Nadu Heritage</span>
+                <h1>Taste The Soul Of South India</h1>
+                <p>Immerse yourself in authentic Tamil flavors prepared with generational recipes, fragrant cold-pressed oils, and farm-fresh spices.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="cta-button" id="exploreBtn"><i class="fas fa-book-open"></i> Explore Menu</a>
+                    <button class="secondary-btn" id="heroBookBtn"><i class="fas fa-calendar-alt"></i> Reserve Table</button>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <img src="assets/images/restaurant-hero.jpg" alt="Traditional Tamil Nadu Feast on Banana Leaf">
+                <div class="hero-float-card">
+                    <div class="float-icon"><i class="fas fa-star"></i></div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.1rem;">4.9 / 5 Rating</div>
+                        <div style="font-size: 0.85rem; color: #6c757d;">Over 2,500 Happy Foodies</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">🍛</div>
+            <h3>Ancestral Recipes</h3>
+            <p>Time-honored recipes from Madurai, Chettinad, and Tanjore perfected over generations without artificial additives.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🍳</div>
+            <h3>Culinary Masters</h3>
+            <p>Our veteran master chefs bring over 25 years of regional craftsmanship and traditional clay-pot cooking wisdom.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Native Spices</h3>
+            <p>Hand-pounded Chettinad spices, organic Guntur chilies, and farm-fresh coconut ground fresh every single morning.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header">
+            <h2 class="section-title">Our Signature Dishes</h2>
+            <p class="section-subtitle">A curated selection of our most cherished culinary creations, crafted to perfection.</p>
+        </div>
+
+        <div class="menu-filter-bar">
+            <button class="filter-chip active" data-filter="all">All Dishes</button>
+            <button class="filter-chip" data-filter="curry">Chettinad Curries</button>
+            <button class="filter-chip" data-filter="tiffin">Traditional Tiffin</button>
+            <button class="filter-chip" data-filter="dessert">Sweet Delicacies</button>
+        </div>
+
+        <div class="dish-gallery">
+            <!-- Dish 1 -->
+            <div class="dish-card" data-category="curry">
+                <div class="dish-img-container">
+                    <span class="diet-badge non-veg"><i class="fas fa-circle"></i> Non-Veg</span>
+                    <img src="assets/images/chicken-curry.jpg" alt="Chettinad Chicken Curry" class="dish-img">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-meta">
+                        <h3>Chettinad Chicken Curry</h3>
+                        <div class="price">₹350</div>
+                    </div>
+                    <p>Succulent country chicken simmered in stone-ground Chettinad spices, kalpasi, shallots, and fresh coconut gravy.</p>
+                    <div class="dish-footer">
+                        <span class="spice-level">🌶️🌶️🌶️ Medium-High Spice</span>
+                        <button class="order-btn" onclick="openReservation('Chettinad Chicken Curry')">Order / Reserve</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dish 2 -->
+            <div class="dish-card" data-category="tiffin">
+                <div class="dish-img-container">
+                    <span class="diet-badge veg"><i class="fas fa-circle"></i> Veg</span>
+                    <img src="assets/images/masala-dosa.jpg" alt="Ghee Roast Masala Dosa" class="dish-img">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-meta">
+                        <h3>Ghee Roast Masala Dosa</h3>
+                        <div class="price">₹180</div>
+                    </div>
+                    <p>Crispy golden fermented crepe roasted in pure cow ghee, filled with spiced mashed potatoes, served with 3 native chutneys & drumstick sambar.</p>
+                    <div class="dish-footer">
+                        <span class="spice-level">🌶️ Mild Spice</span>
+                        <button class="order-btn" onclick="openReservation('Ghee Roast Masala Dosa')">Order / Reserve</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dish 3 -->
+            <div class="dish-card" data-category="dessert">
+                <div class="dish-img-container">
+                    <span class="diet-badge veg"><i class="fas fa-circle"></i> Veg</span>
+                    <img src="assets/images/payasam.jpg" alt="Paruppu Payasam" class="dish-img">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-meta">
+                        <h3>Paruppu Payasam</h3>
+                        <div class="price">₹120</div>
+                    </div>
+                    <p>Classic festival dessert crafted with roasted moong dal, organic palm jaggery, thick coconut milk, and ghee-roasted cashews with cardamom.</p>
+                    <div class="dish-footer">
+                        <span class="spice-level">🍯 Sweet & Rich</span>
+                        <button class="order-btn" onclick="openReservation('Paruppu Payasam')">Order / Reserve</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="about">
+        <div class="section-header">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-subtitle">Hear from food enthusiasts and families who celebrate authentic Tamil culinary art with us.</p>
+        </div>
+
+        <div class="testimonial-container">
+            <div class="testimonial active">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The Chettinad Chicken Curry transported me straight back to my grandmother's home in Karaikudi. The depth of kalipasi and fresh curry leaves is unrivaled!"</p>
+                <p class="testimonial-author">— Priya Sundaram, Chennai</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"As someone born and raised in Madurai, this is hands down the finest culinary retreat in town. The Ghee Roast Dosa crunch is perfection."</p>
+                <p class="testimonial-author">— Arjun Karthik, Madurai</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The Paruppu Payasam brought tears of nostalgia to my eyes. The organic jaggery flavor and creamy coconut milk are reminiscent of temple prasadam."</p>
+                <p class="testimonial-author">— Lakshmi Raman, Coimbatore</p>
+            </div>
+            <div class="testimonial-nav">
+                <span class="testimonial-dot active" data-index="0"></span>
+                <span class="testimonial-dot" data-index="1"></span>
+                <span class="testimonial-dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Join Our Culinary Circle</h2>
+        <p>Subscribe for seasonal Pongal and festival menu announcements, chef specials, and private dining invitations.</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+            <button type="submit" class="newsletter-btn">Join Now</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Operating Hours</h3>
+                <p>Monday – Friday: 11:30 AM – 10:30 PM</p>
+                <p>Saturday – Sunday: 07:30 AM – 11:00 PM</p>
+                <p style="margin-top: 0.5rem; color: #f59f00;">Traditional Banana Leaf Lunch: 12:00 PM – 03:30 PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Location & Contact</h3>
+                <p>45 Anna Salai Road</p>
+                <p>Nungambakkam, Chennai, Tamil Nadu 600034</p>
+                <p style="margin-top: 0.5rem;"><i class="fas fa-phone"></i> +91-44-42333333</p>
+                <p><i class="fas fa-envelope"></i> reservations@ponnoraretreat.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Our Journey</h3>
+                <p>Stay connected with us for daily kitchen stories, seasonal harvest updates, and chef workshops.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025–2026 Ponnora Retreat. Developed as part of CodSoft Web Development Internship by Aditthan J K.</p>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div class="modal-overlay" id="reservationModal">
+        <div class="modal-card">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <h3 class="modal-title">Table Reservation</h3>
+            <p class="modal-sub">Reserve your serene dining experience at Ponnora Retreat</p>
+            <form id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resName">Full Name</label>
+                        <input type="text" id="resName" class="form-control" placeholder="Aditthan J K" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resPhone">Phone Number</label>
+                        <input type="tel" id="resPhone" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resDate">Reservation Date</label>
+                        <input type="date" id="resDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resTime">Preferred Time</label>
+                        <select id="resTime" class="form-control" required>
+                            <option value="">Select Time Slot</option>
+                            <option value="12:30 PM">12:30 PM (Lunch)</option>
+                            <option value="01:30 PM">01:30 PM (Lunch)</option>
+                            <option value="07:30 PM">07:30 PM (Dinner)</option>
+                            <option value="08:30 PM">08:30 PM (Dinner)</option>
+                            <option value="09:30 PM">09:30 PM (Dinner)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resGuests">Number of Guests</label>
+                        <select id="resGuests" class="form-control" required>
+                            <option value="1">1 Person</option>
+                            <option value="2" selected>2 People</option>
+                            <option value="4">4 People</option>
+                            <option value="6">6 People</option>
+                            <option value="8+">8+ Large Family</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resSpecial">Special Dish / Request</label>
+                        <input type="text" id="resSpecial" class="form-control" placeholder="e.g. Traditional Banana Leaf">
+                    </div>
+                </div>
+                <button type="submit" class="reservation-submit">Confirm Reservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script>
+        // Mobile Hamburger Nav
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.textContent = '☰';
+            });
+        });
+
+        // Header Background Transition
+        const header = document.getElementById('header');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.style.backgroundColor = 'rgba(166, 30, 30, 0.98)';
+                header.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.backgroundColor = 'rgba(201, 42, 42, 0.98)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            }
+            backToTop.classList.toggle('show', window.scrollY > 300);
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Testimonial Carousel
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let currentIdx = 0;
+        let slideTimer;
+
+        function showSlide(index) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentIdx = index;
+            clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, 5000);
+        }
+
+        function nextSlide() {
+            currentIdx = (currentIdx + 1) % testimonials.length;
+            showSlide(currentIdx);
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showSlide(parseInt(dot.getAttribute('data-index')));
+            });
+        });
+        slideTimer = setInterval(nextSlide, 5000);
+
+        // Menu Filter
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const dishCards = document.querySelectorAll('.dish-card');
+
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                filterChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const filter = chip.getAttribute('data-filter');
+
+                dishCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeIn 0.4s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Reservation Modal Logic
+        const modal = document.getElementById('reservationModal');
+        const modalClose = document.getElementById('modalCloseBtn');
+        const navBookBtn = document.getElementById('navBookBtn');
+        const heroBookBtn = document.getElementById('heroBookBtn');
+        const resSpecialInput = document.getElementById('resSpecial');
+
+        function openModal() {
+            modal.classList.add('active');
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('resDate');
+            if (!dateInput.value) dateInput.value = today;
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function openReservation(dishName) {
+            if (dishName) resSpecialInput.value = `Order: ${dishName}`;
+            openModal();
+        }
+
+        if (navBookBtn) navBookBtn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+        if (heroBookBtn) heroBookBtn.addEventListener('click', openModal);
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+        document.getElementById('reservationForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('resName').value;
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+            const guests = document.getElementById('resGuests').value;
+
+            closeModal();
+            showToast(`Table confirmed for ${name}! Date: ${date} at ${time} (${guests} guests). Reference: #PN-${Math.floor(1000 + Math.random() * 9000)}`);
+            e.target.reset();
+        });
+
+        // Newsletter Submit
+        document.getElementById('newsletterForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            showToast(`Thank you for subscribing with ${email}! Welcome to our culinary circle.`);
+            e.target.reset();
+        });
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background-color: #2b8a3e; color: white; padding: 14px 28px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); z-index: 3000; font-weight: 600; font-size: 0.95rem; text-align: center; animation: fadeIn 0.3s ease;';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
