@@ -188,9 +188,68 @@
         .hero-btns {
             display: flex;
             gap: 1.5rem;
+            flex-wrap: wrap;
         }
-        .hero-btns a {
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.6);
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary-light);
+        }
+        .btn-outline:hover {
+            background: rgba(108, 99, 255, 0.15);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        .project-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+        .project-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 50px;
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.35);
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .project-link-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
         }
         .hero-image {
             flex: 1;
@@ -799,7 +858,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="C:\Users\ADITTHAN J K\Downloads\Concept__A minimal and modern digital illustration showing a young data enthusiast (only from the back) sitting at a desk and working on a computer.__Details___View_ Rear view (only the back of the person is.jpg" alt="Aditthan - Data Engineer">
+                    <img src="assets/images/hero-developer.jpg" alt="Aditthan - Data Engineer">
                 </div>
             </div>
         </div>
@@ -808,7 +867,7 @@
         <div class="container">
             <div class="section-header"><h2 class="center-text">About Me</h2></div>
             <div class="about-container">
-                <div class="about-img"><img src="D:\Aditthan.jpg" alt="Aditthan"></div>
+                <div class="about-img"><img src="assets/images/profile.jpg" alt="Aditthan"></div>
                 <div class="about-text">
                     <h3 class="center-text">Data Engineering Specialist</h3>
                     <p class="center-text">I am an aspiring Data Engineer exploring how to design and manage data pipelines, databases, and scalable systems. I enjoy working with data, organizing it, and transforming it into meaningful insights that can guide decisions.</p>
@@ -822,7 +881,7 @@
                         <span class="skill"><i class="fas fa-brain"></i> Business Intelligence</span>
                         <span class="skill"><i class="fas fa-cloud"></i> Cloud Platforms</span>
                     </div>
-                    <a href="C:\Users\ADITTHAN J K\Downloads\ADITTHAN J K (RESUME) (1).pdf" class="btn btn-primary resume-btn"><i class="fas fa-download"></i> Download Resume</a>
+                    <a href="assets/docs/resume.pdf" download="Aditthan_JK_Resume.pdf" class="btn btn-primary resume-btn"><i class="fas fa-download"></i> Download Resume</a>
                 </div>
             </div>
             <section id="terminal">
@@ -890,11 +949,29 @@ user@aditthan:~$
                 <div class="project-card" data-category="web">
                     <div class="project-img-container">
                         <span class="project-badge">Web Dev</span>
-                        <img src="D:\SKCT.jpg" alt="College Admission Website" class="project-img">
+                        <img src="assets/images/restaurant-hero.jpg" alt="Ponnora Retreat Restaurant Landing Page" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="center-text">Ponnora Retreat Landing Page</h3>
+                        <p class="center-text">An authentic Tamil Nadu culinary landing page featuring dynamic dishes, chef highlights, customer reviews, newsletter subscription, and interactive table booking.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="Landing_Page.html" class="project-link-btn"><i class="fas fa-external-link-alt"></i> View Landing Page</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="web">
+                    <div class="project-img-container">
+                        <span class="project-badge">Web Dev</span>
+                        <img src="assets/images/skct.jpg" alt="College Admission Website" class="project-img">
                     </div>
                     <div class="project-content">
                         <h3 class="center-text">College Admission Website</h3>
-                        <p class="center-text">Developed a user-friendly college admission website with features for course exploration, application forms, and student portal using HTML, CSS, and JavaScript.</p>
+                        <p class="center-text">Developed a user-friendly college admission portal with features for course exploration, application workflows, and student information management.</p>
                         <div class="project-tech">
                             <span class="tech-tag">HTML</span>
                             <span class="tech-tag">CSS</span>
@@ -902,14 +979,32 @@ user@aditthan:~$
                         </div>
                     </div>
                 </div>
-                <div class="project-card" data-category="game">
-                    <div class="project-img-container">
-                        <span class="project-badge">Game Development</span>
-                        <img src="C:\Users\ADITTHAN J K\Downloads\Create me an image of a snake having game contols _Dimension 1280 x 800.jpg" alt="Game Development" class="project-img">
+                <div class="project-card" data-category="web">
+                    <div class="project-img-container" style="background: linear-gradient(135deg, #1f2128, #3a3e4a); display: flex; align-items: center; justify-content: center;">
+                        <span class="project-badge">Web Dev</span>
+                        <div style="font-size: 4rem; color: #ff9f0a;"><i class="fas fa-calculator"></i></div>
                     </div>
                     <div class="project-content">
-                        <h3 class="center-text">Game Development</h3>
-                        <p class="center-text">Created an engaging snake game with interactive controls and dynamic gameplay using JAVA and KOTLIN</p>
+                        <h3 class="center-text">Interactive Calculator</h3>
+                        <p class="center-text">A responsive dark-themed calculator featuring full keyboard support, calculation history drawer, smooth button animations, and precision arithmetic.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3 Grid</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="Calculator.html" class="project-link-btn"><i class="fas fa-play"></i> Launch Calculator</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="game">
+                    <div class="project-img-container">
+                        <span class="project-badge">Game Dev</span>
+                        <img src="assets/images/snake-game.jpg" alt="Game Development" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="center-text">Snake Arcade Game</h3>
+                        <p class="center-text">Created an engaging arcade snake game with responsive movement controls, dynamic speed scaling, and real-time score tracking.</p>
                         <div class="project-tech">
                             <span class="tech-tag">JAVA</span>
                             <span class="tech-tag">KOTLIN</span>
