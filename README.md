@@ -1,5 +1,6 @@
 # 💻 CodSoft Web Development Internship Showcase
 
+[![CI](https://github.com/Aditthan-07/CODSOFT/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditthan-07/CODSOFT/actions/workflows/ci.yml)
 [![GitHub repo](https://img.shields.io/badge/GitHub-Aditthan--07%2FCODSOFT-181717?style=for-the-badge&logo=github)](https://github.com/Aditthan-07/CODSOFT)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
