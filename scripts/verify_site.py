@@ -1,4 +1,4 @@
-"""Verify HTML page structure and local asset/link references for CODSOFT showcase."""
+"""Verify HTML page structure, security attributes, and local asset references for CODSOFT showcase."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -12,15 +12,31 @@ class LinkCollector(HTMLParser):
         super().__init__()
         self.links: list[str] = []
         self.has_title = False
+        self.has_lang = False
+        self.has_viewport = False
+        self.unsafe_blank_links: list[str] = []
         self._in_title = False
         self.title_text = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() == "title":
+        lower = tag.lower()
+        attr_map = {k.lower(): (v or "").strip() for k, v in attrs}
+
+        if lower == "html" and attr_map.get("lang"):
+            self.has_lang = True
+        elif lower == "meta" and attr_map.get("name", "").lower() == "viewport":
+            self.has_viewport = bool(attr_map.get("content"))
+        elif lower == "title":
             self._in_title = True
-        for key, val in attrs:
-            if key.lower() in {"href", "src"} and val:
-                self.links.append(val.strip())
+        elif lower == "a" and attr_map.get("target", "").lower() == "_blank":
+            rel_tokens = {tok.lower() for tok in attr_map.get("rel", "").split()}
+            if "noopener" not in rel_tokens:
+                self.unsafe_blank_links.append(attr_map.get("href", "<unknown>"))
+
+        for key in ("href", "src"):
+            val = attr_map.get(key)
+            if val:
+                self.links.append(val)
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "title":
@@ -49,8 +65,14 @@ def main() -> int:
 
         parser = LinkCollector()
         parser.feed(content)
+        if not parser.has_lang:
+            errors.append(f"{html_path.name}: missing <html lang=...>")
+        if not parser.has_viewport:
+            errors.append(f"{html_path.name}: missing <meta name=\"viewport\">")
         if not parser.has_title:
             errors.append(f"{html_path.name}: missing non-empty <title>")
+        for href in parser.unsafe_blank_links:
+            errors.append(f"{html_path.name}: target=\"_blank\" link missing rel=\"noopener\": {href}")
 
         for raw in parser.links:
             if raw.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "#")):
